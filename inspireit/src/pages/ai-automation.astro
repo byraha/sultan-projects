@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
+
+const services = [
+  { icon: '🤖', title: 'AI Integration', description: 'Enterprise AI/ML integration with Azure AI, OpenAI, and custom models for business process enhancement.', href: '/services', gradient: 'from-pink-500 to-fuchsia-600' },
+  { icon: '⚡', title: 'Process Automation', description: 'RPA, workflow automation, and business process optimization using modern automation frameworks.', href: '/services', gradient: 'from-cyan-500 to-teal-600' },
+  { icon: '📊', title: 'Intelligent Analytics', description: 'AI-powered analytics, predictive modeling, and business intelligence solutions for data-driven decisions.', href: '/services', gradient: 'from-blue-500 to-indigo-600' },
+  { icon: '🗣️', title: 'NLP & Chatbots', description: 'Conversational AI, intelligent chatbots, and NLP solutions for customer service and internal operations.', href: '/services', gradient: 'from-purple-500 to-violet-600' },
+  { icon: '👁️', title: 'Computer Vision', description: 'Image recognition, document processing, and visual inspection automation using computer vision AI.', href: '/services', gradient: 'from-green-500 to-emerald-600' },
+  { icon: '🔧', title: 'Infrastructure Automation', description: 'Automated provisioning, configuration management, and infrastructure orchestration with IaC and GitOps.', href: '/services', gradient: 'from-orange-500 to-amber-600' },
+];
+
+const useCases = [
+  { title: 'Intelligent Document Processing', desc: 'Automate invoice processing, contract analysis, and document classification with 99% accuracy.' },
+  { title: 'Predictive Maintenance', desc: 'AI-driven equipment monitoring and failure prediction reducing downtime by up to 60%.' },
+  { title: 'Customer Service Automation', desc: 'AI-powered chatbots and virtual agents handling 80% of routine support queries.' },
+  { title: 'Security Automation', desc: 'Automated threat response, vulnerability prioritization, and compliance checking with AI.' },
+];
+---
+
+<Layout title="AI & Automation Services" description="Enterprise AI integration, intelligent automation, and machine learning solutions. Transform your business operations with InspireIT's AI & automation services.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">AI & Automation</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Intelligent Automation for Modern Enterprises</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Integrate AI into every aspect of your business. From intelligent process automation to advanced ML models, we deliver AI solutions that drive real business outcomes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        {services.map((s) => <ServiceCard {...s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Use Cases</span>
+        <h2 class="section-title text-white mt-3 mb-4">AI in Action</h2>
+        <p class="section-subtitle mx-auto">Real-world AI applications delivering measurable results for enterprises.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 stagger-children">
+        {useCases.map((uc) => (
+          <div class="glass-card p-6">
+            <h3 class="text-lg font-semibold text-white mb-2">{uc.title}</h3>
+            <p class="text-sm text-surface-400">{uc.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 animate-on-scroll-left">
+          <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Our AI Stack</span>
+          <h2 class="text-3xl font-bold text-white mt-3 mb-6">Technology We Use</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {['Azure OpenAI', 'LangChain', 'TensorFlow', 'PyTorch', 'Hugging Face', 'MLflow', 'Kubernetes AI', 'Power Automate'].map((tech) => (
+              <div class="glass-card p-4 text-center">
+                <span class="text-sm font-medium text-surface-300">{tech}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="animate-on-scroll-right">
+          <div class="glass-card p-6 text-center">
+            <div class="text-5xl mb-4">🚀</div>
+            <h3 class="text-xl font-bold text-white mb-2">60% Efficiency Gain</h3>
+            <p class="text-sm text-surface-400">Average process efficiency improvement from our AI automation implementations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Ready to Automate Your Business?"
+    description="Discover how AI and automation can transform your operations. Book a discovery call with our AI specialists."
+  />
+</Layout>

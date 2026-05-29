@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Free IT Consultation",
+  "provider": { "@type": "Organization", "name": "InspireIT" },
+  "description": "Free enterprise technology consultation with our cloud, security, and AI architects."
+};
+---
+
+<Layout title="Free Enterprise Technology Consultation - InspireIT" description="Book your free consultation with InspireIT's enterprise architects. Get expert advice on cloud migration, cybersecurity, AI automation, and managed IT services." pageSchema={JSON.stringify(schema)}>
+  <section class="relative min-h-screen flex items-center hero-gradient overflow-hidden pt-20">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-10 left-10 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+      <div class="grid-bg w-full h-full opacity-30"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div class="animate-on-scroll-left">
+          <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Free Consultation</span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6 leading-[1.1]">Talk to an Enterprise Architect. No Obligation.</h1>
+          <p class="text-lg text-surface-300 leading-relaxed mb-8">
+            Get expert advice on your technology strategy. Whether you're planning a cloud migration, 
+            strengthening security, or exploring AI — our architects will provide actionable insights.
+          </p>
+          <div class="space-y-4 mb-8">
+            <div class="flex items-start gap-3"><div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><p class="text-sm font-medium text-white">30-Minute Strategy Call</p><p class="text-xs text-surface-400">Speak directly with a senior architect</p></div></div>
+            <div class="flex items-start gap-3"><div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><p class="text-sm font-medium text-white">Custom Recommendations</p><p class="text-xs text-surface-400">Tailored to your infrastructure and goals</p></div></div>
+            <div class="flex items-start gap-3"><div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><p class="text-sm font-medium text-white">No Sales Pitch</p><p class="text-xs text-surface-400">Just honest, expert technology advice</p></div></div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="flex -space-x-2">
+              {[...Array(4)].map(() => (<div class="w-8 h-8 rounded-full border-2 border-surface-900 bg-gradient-to-br from-brand-400 to-purple-500"></div>))}
+            </div>
+            <div><p class="text-sm text-white font-medium">4.9/5 Client Satisfaction</p><p class="text-xs text-surface-400">Based on 150+ reviews</p></div>
+          </div>
+        </div>
+        <div class="animate-on-scroll-right">
+          <ContactForm
+            title="Book Your Free Consultation"
+            description="Fill in your details and we'll schedule a call within 24 hours."
+            formspreeId="xqazwsx1"
+            submitLabel="Book Consultation"
+            showSubject={true}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="section-title text-white mb-4">What to Expect</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 stagger-children">
+        <div class="glass-card p-6 text-center"><div class="text-3xl mb-4">📋</div><h3 class="text-lg font-semibold text-white mb-2">1. Discovery</h3><p class="text-sm text-surface-400">We listen to your challenges, goals, and current infrastructure setup.</p></div>
+        <div class="glass-card p-6 text-center"><div class="text-3xl mb-4">💡</div><h3 class="text-lg font-semibold text-white mb-2">2. Analysis</h3><p class="text-sm text-surface-400">Our architects analyze your requirements and identify opportunities.</p></div>
+        <div class="glass-card p-6 text-center"><div class="text-3xl mb-4">🚀</div><h3 class="text-lg font-semibold text-white mb-2">3. Recommendations</h3><p class="text-sm text-surface-400">You get a clear roadmap with actionable next steps.</p></div>
+      </div>
+      <div class="text-center mt-10 animate-on-scroll">
+        <a href="https://calendly.com/inspireit/30min" target="_blank" rel="noopener noreferrer" class="glow-button text-base px-8 py-4">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Or Book Directly via Calendly
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-white text-center mb-8 animate-on-scroll">Frequently Asked Questions</h2>
+        <div class="space-y-4" x-data="{ active: null }">
+          <div class="glass-card overflow-hidden" x-data="{ open: false }">
+            <button @click="open = !open" class="w-full p-5 text-left flex items-center justify-between">
+              <span class="text-sm font-medium text-white">What happens during the free consultation?</span>
+              <svg class="w-4 h-4 text-surface-400 transition-transform" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open" x-cloak class="px-5 pb-5">
+              <p class="text-sm text-surface-400">You'll speak directly with a senior architect who will listen to your challenges, ask about your infrastructure, and provide initial recommendations. No sales pitch — just expert advice.</p>
+            </div>
+          </div>
+          <div class="glass-card overflow-hidden" x-data="{ open: false }">
+            <button @click="open = !open" class="w-full p-5 text-left flex items-center justify-between">
+              <span class="text-sm font-medium text-white">How long is the consultation?</span>
+              <svg class="w-4 h-4 text-surface-400 transition-transform" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open" x-cloak class="px-5 pb-5">
+              <p class="text-sm text-surface-400">The initial consultation is 30 minutes. If we both agree there's a fit, we can schedule a deeper technical discussion.</p>
+            </div>
+          </div>
+          <div class="glass-card overflow-hidden" x-data="{ open: false }">
+            <button @click="open = !open" class="w-full p-5 text-left flex items-center justify-between">
+              <span class="text-sm font-medium text-white">Is this really free?</span>
+              <svg class="w-4 h-4 text-surface-400 transition-transform" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open" x-cloak class="px-5 pb-5">
+              <p class="text-sm text-surface-400">Yes, completely free with no obligation. We believe in demonstrating value before any engagement.</p>
+            </div>
+          </div>
+          <div class="glass-card overflow-hidden" x-data="{ open: false }">
+            <button @click="open = !open" class="w-full p-5 text-left flex items-center justify-between">
+              <span class="text-sm font-medium text-white">Do you work with companies outside India?</span>
+              <svg class="w-4 h-4 text-surface-400 transition-transform" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open" x-cloak class="px-5 pb-5">
+              <p class="text-sm text-surface-400">Yes, we serve clients globally with remote delivery capabilities. Our team is experienced in working across time zones.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

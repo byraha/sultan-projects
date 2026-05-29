@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
+
+const services = [
+  { icon: '☁️', title: 'Azure Architecture', description: 'Enterprise Azure landing zones, hub-spoke networks, Azure Firewall, DDoS protection, and cost-optimized architecture design.', href: '/services', gradient: 'from-sky-500 to-blue-600' },
+  { icon: '🌤️', title: 'AWS Architecture', description: 'Multi-account AWS organizations, VPC design, Transit Gateway, and Well-Architected Framework implementations.', href: '/services', gradient: 'from-orange-500 to-amber-600' },
+  { icon: '🔗', title: 'Hybrid Cloud', description: 'Azure Arc, AWS Outposts, ExpressRoute, Direct Connect, and consistent hybrid operations across on-premise and cloud.', href: '/services', gradient: 'from-indigo-500 to-violet-600' },
+  { icon: '🚀', title: 'Cloud Migration', description: 'Structured migration methodology covering assessment, planning, execution, and optimization. Zero-downtime migrations guaranteed.', href: '/services', gradient: 'from-emerald-500 to-green-600' },
+  { icon: '🏗️', title: 'Infrastructure Modernization', description: 'Legacy-to-cloud transformation including containerization, serverless adoption, and microservices decomposition.', href: '/services', gradient: 'from-cyan-500 to-teal-600' },
+  { icon: '💰', title: 'Cloud Cost Optimization', description: 'FinOps implementation, reserved instance optimization, rightsizing, and continuous cost governance frameworks.', href: '/services', gradient: 'from-amber-500 to-yellow-600' },
+  { icon: '🖥️', title: 'Virtualization', description: 'VMware vSphere, Hyper-V, and KVM environments. VDI solutions, server consolidation, and storage optimization.', href: '/services', gradient: 'from-blue-500 to-purple-600' },
+  { icon: '📈', title: 'Cloud Monitoring', description: 'Azure Monitor, AWS CloudWatch, Datadog, and custom observability stacks for complete cloud visibility.', href: '/services', gradient: 'from-green-500 to-emerald-600' },
+];
+
+const migrationSteps = [
+  { step: '01', title: 'Discovery & Assessment', desc: 'Deep analysis of current infrastructure, dependencies, and performance baselines.' },
+  { step: '02', title: 'Architecture Design', desc: 'Target state architecture with redundancy, security, and cost optimization built-in.' },
+  { step: '03', title: 'Migration Planning', desc: 'Detailed migration wave planning, cutover strategies, and rollback procedures.' },
+  { step: '04', title: 'Execution & Validation', desc: 'Phased migration with rigorous testing, performance validation, and security verification.' },
+  { step: '05', title: 'Optimization & Handover', desc: 'Post-migration optimization, documentation, team training, and ongoing managed services.' },
+];
+---
+
+<Layout title="Cloud Solutions - Azure, AWS & Hybrid Cloud" description="Enterprise cloud solutions including Azure architecture, AWS infrastructure, hybrid cloud, cloud migration, and cost optimization. InspireIT cloud services.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Cloud Solutions</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Cloud Architecture That Scales</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Design, migrate, and optimize your cloud infrastructure with India's top cloud architects. Azure, AWS, and hybrid cloud solutions built for enterprise performance and reliability.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="section-title text-white mb-4">Cloud Services</h2>
+        <p class="section-subtitle mx-auto">Comprehensive cloud capabilities across every major platform.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+        {services.map((s) => <ServiceCard {...s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Our Methodology</span>
+        <h2 class="section-title text-white mt-3 mb-4">Cloud Migration Framework</h2>
+        <p class="section-subtitle mx-auto">Proven 5-phase methodology ensuring zero-downtime migrations and measurable business outcomes.</p>
+      </div>
+      <div class="grid md:grid-cols-5 gap-4 stagger-children">
+        {migrationSteps.map((m) => (
+          <div class="glass-card p-5 text-center">
+            <div class="text-2xl font-bold gradient-text mb-2">{m.step}</div>
+            <h3 class="text-sm font-semibold text-white mb-2">{m.title}</h3>
+            <p class="text-xs text-surface-400">{m.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card p-8 lg:p-12">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="text-2xl font-bold text-white mb-4">Why Cloud with InspireIT?</h3>
+            <ul class="space-y-3">
+              {['Certified Azure & AWS architects on staff', '99.9% uptime SLA on managed environments', '50+ successful cloud migrations completed', 'FinOps-certified cost optimization', '24/7 cloud operations support', 'Zero-trust security built into every architecture'].map((item) => (
+                <li class="flex items-start gap-3 text-sm text-surface-300"><svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="glass-card p-6 bg-surface-800/50">
+            <h4 class="text-lg font-semibold text-white mb-4">Free Cloud Assessment</h4>
+            <p class="text-sm text-surface-400 mb-4">Get a comprehensive analysis of your current cloud infrastructure with actionable optimization recommendations.</p>
+            <form action="https://formspree.io/f/xqazwsx1" method="POST" class="space-y-3">
+              <input type="email" name="email" required placeholder="Your work email" class="w-full px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50" />
+              <button type="submit" class="glow-button w-full justify-center">Get Free Assessment</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Ready to Modernize Your Cloud?"
+    description="Talk to our cloud architects about your infrastructure goals. Free initial consultation."
+  />
+</Layout>

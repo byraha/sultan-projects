@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTASection from '../components/CTASection.astro';
+
+const programs = [
+  { title: 'Azure Certification', desc: 'AZ-900, AZ-104, AZ-305, AZ-500, AZ-700. Hands-on labs and real-world scenarios.', icon: '☁️', color: 'from-sky-500 to-blue-600' },
+  { title: 'AWS Certification', desc: 'Cloud Practitioner, Solutions Architect, DevOps Engineer, Security Specialty tracks.', icon: '🌤️', color: 'from-orange-500 to-amber-600' },
+  { title: 'Cybersecurity', desc: 'CEH, CISSP, CompTIA Security+, SOC analyst training with live SIEM labs.', icon: '🛡️', color: 'from-red-500 to-rose-600' },
+  { title: 'DevOps Engineering', desc: 'Docker, Kubernetes, Terraform, CI/CD, GitOps. Production-grade DevOps training.', icon: '⚙️', color: 'from-cyan-500 to-teal-600' },
+  { title: 'AI & Machine Learning', desc: 'Azure AI, OpenAI, ML fundamentals, NLP, and computer vision with hands-on projects.', icon: '🤖', color: 'from-purple-500 to-pink-600' },
+  { title: 'Cloud Engineering', desc: 'Comprehensive cloud engineering program covering multi-cloud architecture and operations.', icon: '🏗️', color: 'from-emerald-500 to-green-600' },
+];
+
+const features = [
+  { title: 'Hands-on Labs', desc: 'Real cloud environments, not simulations. Practice on live Azure, AWS, and GCP infrastructure.' },
+  { title: 'Certified Instructors', desc: 'Learn from industry experts with 10+ years of experience and active certifications.' },
+  { title: 'Career Support', desc: 'Resume review, interview preparation, and job placement assistance for all graduates.' },
+  { title: 'Flexible Learning', desc: 'Online, in-person, or hybrid. Self-paced or instructor-led. Choose what works for you.' },
+];
+---
+
+<Layout title="Training & Certification Programs" description="Professional IT training and certification programs in Azure, AWS, cybersecurity, DevOps, AI, and cloud engineering. Hands-on labs and career support.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Training & Certification</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Master Modern Technology</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Industry-recognized certification programs with hands-on labs, expert instructors, and career support. Your path to becoming a certified cloud, security, or AI professional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="section-title text-white mb-4">Certification Programs</h2>
+        <p class="section-subtitle mx-auto">Comprehensive training programs designed for career growth and certification success.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        {programs.map((p) => (
+          <div class="glass-card p-6 group">
+            <div class={"w-12 h-12 rounded-xl bg-gradient-to-br " + p.color + " flex items-center justify-center mb-4 text-xl"}>
+              <span>{p.icon}</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">{p.title}</h3>
+            <p class="text-sm text-surface-400">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+        {features.map((f) => (
+          <div class="glass-card p-6 text-center">
+            <h3 class="text-lg font-semibold text-white mb-2">{f.title}</h3>
+            <p class="text-sm text-surface-400">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card p-8 lg:p-12">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="text-2xl font-bold text-white mb-4">Corporate Training</h3>
+            <p class="text-sm text-surface-400 mb-6">Upskill your entire team with customized enterprise training programs. We design curriculum based on your technology stack and business objectives.</p>
+            <ul class="space-y-3">
+              {['Custom curriculum design for your team', 'On-site or virtual delivery options', 'Hands-on with your actual infrastructure', 'Certification exam vouchers included', 'Post-training support and mentoring'].map((item) => (
+                <li class="flex items-start gap-3 text-sm text-surface-300"><svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="glass-card p-6 bg-surface-800/50">
+            <h4 class="text-lg font-semibold text-white mb-3">Enroll Now</h4>
+            <p class="text-sm text-surface-400 mb-4">Get details about upcoming batches, pricing, and certification paths.</p>
+            <form action="https://formspree.io/f/xqazwsx1" method="POST" class="space-y-3">
+              <input type="text" name="name" required placeholder="Your name" class="w-full px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50" />
+              <input type="email" name="email" required placeholder="Your email" class="w-full px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50" />
+              <select name="program" class="w-full px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                <option value="">Select Program</option>
+                {programs.map((p) => <option value={p.title}>{p.title}</option>)}
+              </select>
+              <button type="submit" class="glow-button w-full justify-center">Get Program Details</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Ready to Advance Your Career?"
+    description="Talk to our training advisors about the best certification path for your goals."
+  />
+</Layout>

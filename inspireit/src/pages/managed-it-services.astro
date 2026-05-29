@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
+
+const services = [
+  { icon: '👥', title: 'Full Managed IT', description: 'Comprehensive IT management including 24/7 monitoring, helpdesk, patch management, and proactive maintenance.', href: '/services', gradient: 'from-slate-500 to-gray-600' },
+  { icon: '📡', title: '24/7 Monitoring', description: 'Infrastructure monitoring, alerting, and remediation across servers, networks, applications, and cloud services.', href: '/services', gradient: 'from-cyan-500 to-teal-600' },
+  { icon: '🔧', title: 'Helpdesk Support', description: 'Multi-tier helpdesk with L1-L3 support, SLA management, and ticketing integration with your existing tools.', href: '/services', gradient: 'from-blue-500 to-indigo-600' },
+  { icon: '📧', title: 'Microsoft 365 Management', description: 'Full M365 administration including Exchange, Teams, SharePoint, OneDrive, security, and compliance.', href: '/services', gradient: 'from-blue-400 to-blue-600' },
+  { icon: '🔄', title: 'Backup & DR', description: 'Automated backup strategies, disaster recovery planning, and business continuity with guaranteed RPO/RTO.', href: '/services', gradient: 'from-amber-500 to-yellow-600' },
+  { icon: '🌐', title: 'Network Management', description: 'Enterprise network monitoring, management, and optimization including SD-WAN, switches, and routers.', href: '/services', gradient: 'from-emerald-500 to-green-600' },
+  { icon: '💾', title: 'Patch Management', description: 'Automated patch deployment across Windows, Linux, and third-party applications with compliance tracking.', href: '/services', gradient: 'from-purple-500 to-violet-600' },
+  { icon: '📋', title: 'Vendor Management', description: 'Hardware and software vendor coordination, license management, procurement, and contract negotiation support.', href: '/services', gradient: 'from-orange-500 to-red-600' },
+];
+
+const features = [
+  { title: 'Proactive Monitoring', desc: 'We detect and resolve issues before they impact your business. Average response time under 5 minutes.' },
+  { title: 'Dedicated Account Team', desc: 'Every client gets a dedicated account manager, service delivery manager, and engineering team.' },
+  { title: 'Flexible SLAs', desc: 'Customizable service level agreements from 8/5 to 24/7 with guaranteed response and resolution times.' },
+  { title: 'Security Built-in', desc: 'All managed services include security monitoring, compliance checks, and vulnerability management.' },
+];
+---
+
+<Layout title="Managed IT Services - 24/7 Monitoring & Support" description="Enterprise managed IT services including 24/7 monitoring, helpdesk support, M365 management, backup & DR, and network management. Based in Bangalore, India.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Managed IT Services</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">We Run Your IT, So You Run Your Business</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Enterprise-grade managed IT services with 24/7 monitoring, proactive maintenance, and expert support. Focus on growth while we handle your technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="section-title text-white mb-4">Managed Services</h2>
+        <p class="section-subtitle mx-auto">Comprehensive IT management tailored to your enterprise needs.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+        {services.map((s) => <ServiceCard {...s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Why Choose Us</span>
+        <h2 class="section-title text-white mt-3 mb-4">Enterprise Managed IT Done Right</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 stagger-children">
+        {features.map((f) => (
+          <div class="glass-card p-6">
+            <h3 class="text-lg font-semibold text-white mb-2">{f.title}</h3>
+            <p class="text-sm text-surface-400">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card p-8 lg:p-12">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="text-2xl font-bold text-white mb-4">Our Managed Services SLA</h3>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-3 bg-surface-800/50 rounded-xl"><span class="text-sm text-surface-300">Critical Incident Response</span><span class="text-sm font-medium text-white">&lt; 15 minutes</span></div>
+              <div class="flex items-center justify-between p-3 bg-surface-800/50 rounded-xl"><span class="text-sm text-surface-300">High Priority Resolution</span><span class="text-sm font-medium text-white">&lt; 1 hour</span></div>
+              <div class="flex items-center justify-between p-3 bg-surface-800/50 rounded-xl"><span class="text-sm text-surface-300">Infrastructure Uptime</span><span class="text-sm font-medium text-white">99.9%</span></div>
+              <div class="flex items-center justify-between p-3 bg-surface-800/50 rounded-xl"><span class="text-sm text-surface-300">Security Patch Deployment</span><span class="text-sm font-medium text-white">&lt; 24 hours</span></div>
+            </div>
+          </div>
+          <div class="glass-card p-6 bg-surface-800/50">
+            <h4 class="text-lg font-semibold text-white mb-3">Get a Custom Quote</h4>
+            <p class="text-sm text-surface-400 mb-4">Tell us about your infrastructure and we'll provide a tailored managed services proposal.</p>
+            <form action="https://formspree.io/f/xqazwsx1" method="POST" class="space-y-3">
+              <input type="email" name="email" required placeholder="Your work email" class="w-full px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50" />
+              <input type="text" name="company" placeholder="Company size" class="w-full px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50" />
+              <button type="submit" class="glow-button w-full justify-center">Get Proposal</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Ready to Offload Your IT Operations?"
+    description="Let our team handle your infrastructure so you can focus on what matters most — your business."
+  />
+</Layout>

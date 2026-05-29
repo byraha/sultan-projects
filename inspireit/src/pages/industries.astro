@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTASection from '../components/CTASection.astro';
+
+const industries = [
+  { icon: '🏦', title: 'Financial Services', desc: 'Secure, compliant infrastructure for banking, insurance, and fintech. PCI DSS, SOC 2, and RBI compliance expertise.', challenges: ['Regulatory compliance', 'Data sovereignty', 'Fraud detection', 'High availability'] },
+  { icon: '🏥', title: 'Healthcare', desc: 'HIPAA-compliant cloud solutions, telehealth infrastructure, and health data analytics platforms.', challenges: ['HIPAA compliance', 'Patient data security', 'Telehealth scalability', 'Interoperability'] },
+  { icon: '🛒', title: 'E-Commerce', desc: 'Scalable infrastructure for high-traffic platforms. 99.99% uptime, auto-scaling, and global CDN integration.', challenges: ['Peak load handling', 'Payment security', 'Global performance', 'Inventory management'] },
+  { icon: '🚚', title: 'Logistics & Supply Chain', desc: 'Real-time tracking infrastructure, route optimization AI, and automated warehouse management systems.', challenges: ['Real-time tracking', 'Route optimization', 'Warehouse automation', 'Last-mile delivery'] },
+  { icon: '📱', title: 'Technology & SaaS', desc: 'Cloud-native architecture, multi-tenant platforms, and DevOps automation for SaaS companies.', challenges: ['Multi-tenancy', 'CI/CD automation', 'Cost optimization', 'Global scaling'] },
+  { icon: '🏭', title: 'Manufacturing', desc: 'Industry 4.0 solutions, IoT infrastructure, predictive maintenance, and smart factory automation.', challenges: ['IoT integration', 'Predictive maintenance', 'OT security', 'Supply chain visibility'] },
+  { icon: '🎓', title: 'Education', desc: 'E-learning platforms, virtual labs, LMS infrastructure, and secure student data management.', challenges: ['Remote learning', 'Scalable platforms', 'Data privacy', 'Content delivery'] },
+  { icon: '🏛️', title: 'Government & Public Sector', desc: 'Secure, sovereign cloud infrastructure meeting government compliance and data localization requirements.', challenges: ['Data sovereignty', 'Security clearance', 'Legacy modernization', 'Citizen services'] },
+];
+---
+
+<Layout title="Industries We Serve" description="Enterprise technology solutions for financial services, healthcare, e-commerce, logistics, technology, manufacturing, education, and government sectors. Based in Bangalore, India.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Industries</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Enterprise Solutions for Every Industry</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Deep industry expertise combined with technical excellence. We understand the unique challenges of your sector and deliver tailored solutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-6 stagger-children">
+        {industries.map((ind) => (
+          <div class="glass-card p-6 lg:p-8">
+            <div class="flex items-start gap-4">
+              <span class="text-3xl flex-shrink-0">{ind.icon}</span>
+              <div>
+                <h2 class="text-xl font-bold text-white mb-2">{ind.title}</h2>
+                <p class="text-sm text-surface-400 mb-4">{ind.desc}</p>
+                <div class="flex flex-wrap gap-2">
+                  {ind.challenges.map((c) => (
+                    <span class="px-2.5 py-1 text-xs bg-surface-800 text-surface-300 rounded-lg">{c}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Not Seeing Your Industry?"
+    description="We work with organizations across all sectors. Talk to us about your specific requirements."
+  />
+</Layout>

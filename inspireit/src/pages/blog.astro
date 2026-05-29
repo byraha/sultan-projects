@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const posts = [
+  { title: 'Enterprise Cloud Migration: A Step-by-Step Guide for 2026', category: 'Cloud', excerpt: 'A comprehensive guide to planning and executing zero-downtime cloud migrations for enterprise environments.', date: 'May 15, 2026', readTime: '8 min read', author: 'Arun Kumar' },
+  { title: 'Zero Trust Security: Implementation Framework for Indian Enterprises', category: 'Security', excerpt: 'How to implement a zero-trust security architecture that meets Indian regulatory requirements and global best practices.', date: 'May 10, 2026', readTime: '6 min read', author: 'Priya Nair' },
+  { title: 'Kubernetes at Scale: Lessons from Managing 500+ Clusters', category: 'DevOps', excerpt: 'Real-world lessons from managing large-scale Kubernetes deployments across multiple cloud providers and on-premise environments.', date: 'May 5, 2026', readTime: '10 min read', author: 'Rahul Sharma' },
+  { title: 'Azure OpenAI for Enterprise: Production-Ready Integration Patterns', category: 'AI', excerpt: 'Architecture patterns for integrating Azure OpenAI services into enterprise applications with security and governance.', date: 'April 28, 2026', readTime: '7 min read', author: 'Deepa Iyer' },
+  { title: 'SOC 2 Compliance Automation: A Technical Deep Dive', category: 'Security', excerpt: 'How to automate SOC 2 compliance monitoring, evidence collection, and reporting using modern tooling.', date: 'April 20, 2026', readTime: '9 min read', author: 'Vikram Singh' },
+  { title: 'FinOps in Practice: Cloud Cost Optimization for Indian Enterprises', category: 'Cloud', excerpt: 'Practical FinOps strategies for Indian enterprises dealing with multi-cloud environments and complex billing structures.', date: 'April 15, 2026', readTime: '6 min read', author: 'Arun Kumar' },
+  { title: 'Building an Internal Developer Platform: A Practical Guide', category: 'DevOps', excerpt: 'How to build and maintain an internal developer platform that accelerates development while maintaining governance.', date: 'April 8, 2026', readTime: '11 min read', author: 'Rahul Sharma' },
+  { title: 'AI-Powered Cybersecurity: The Next Frontier in Threat Detection', category: 'AI', excerpt: 'How machine learning and AI are transforming threat detection, incident response, and security operations.', date: 'April 1, 2026', readTime: '7 min read', author: 'Priya Nair' },
+];
+
+const categories = ['All', 'Cloud', 'Security', 'DevOps', 'AI'];
+---
+
+<Layout title="Blog - Enterprise Technology Insights" description="Expert insights on cloud computing, cybersecurity, AI automation, DevOps, and enterprise technology. Stay updated with InspireIT's technology blog.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Blog</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Enterprise Technology Insights</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Expert perspectives on cloud architecture, cybersecurity, AI automation, DevOps, and managed IT services from the InspireIT team.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-2 mb-10">
+        {categories.map((cat) => (
+          <button class={"px-4 py-2 text-sm rounded-xl transition-all " + (cat === 'All' ? 'bg-brand-600 text-white' : 'bg-surface-800 text-surface-300 hover:bg-surface-700')}>{cat}</button>
+        ))}
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        {posts.map((post) => (
+          <a href="#" class="glass-card p-6 group block">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-2 py-0.5 text-xs font-medium bg-brand-500/10 text-brand-400 rounded-full">{post.category}</span>
+              <span class="text-xs text-surface-500">{post.readTime}</span>
+            </div>
+            <h2 class="text-lg font-semibold text-white mb-3 group-hover:text-brand-300 transition-colors">{post.title}</h2>
+            <p class="text-sm text-surface-400 mb-4">{post.excerpt}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-surface-500">{post.author}</span>
+              <span class="text-xs text-surface-500">{post.date}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

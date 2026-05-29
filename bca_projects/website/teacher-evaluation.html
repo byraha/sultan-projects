@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Portal | BCA Project Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-top"><div class="container"><span>Bangalore &amp; Mangalore University</span><span>2025-2026</span></div></div>
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo"><span class="logo-icon">&#x1F393;</span><span>BCA Project Hub</span></a>
+      <button class="mobile-menu-btn">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li>
+        <li><a href="student-pathway.html">Student Pathway</a></li>
+        <li><a href="teacher-evaluation.html" class="active">Teacher Portal</a></li>
+        <li><a href="colleges.html">Colleges</a></li>
+        <li><a href="templates.html" class="cta-btn">Templates</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:48px 0 64px;">
+  <div class="container">
+    <h1 style="color:white;font-size:2rem;">Teacher &amp; Evaluator Portal</h1>
+    <p style="color:rgba(255,255,255,0.9);font-size:1rem;">Rubrics, marking schemes, evaluation guidelines, and resources for project guides and external examiners</p>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" data-tab="tab-rubric">Evaluation Rubric</button>
+  <button class="tab-btn" data-tab="tab-guidelines">Guide Role</button>
+  <button class="tab-btn" data-tab="tab-viva">Viva Questions</button>
+  <button class="tab-btn" data-tab="tab-checklist">Submission Checklist</button>
+</div>
+
+<div>
+  <!-- TAB 1: RUBRIC -->
+  <div class="tab-content active" id="tab-rubric">
+    <h3>Comprehensive Project Evaluation Rubric</h3>
+    <p style="color:#64748b;">Use this rubric to evaluate student projects consistently. Each criterion has defined scoring bands.</p>
+
+    <div class="table-wrapper mt-3">
+      <table class="table-striped">
+        <thead>
+          <tr><th>Criterion</th><th>Weight</th><th>Excellent (90-100%)</th><th>Good (70-89%)</th><th>Average (50-69%)</th><th>Poor (&lt;50%)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Functionality</strong></td><td>25%</td>
+            <td>All modules work perfectly. No bugs. Feature-complete.</td>
+            <td>Most modules work. 1-2 minor bugs. Core features OK.</td>
+            <td>Basic CRUD works. Several bugs. Missing features.</td>
+            <td>Doesn't run or major features broken.</td>
+          </tr>
+          <tr>
+            <td><strong>Code Quality</strong></td><td>15%</td>
+            <td>Clean, well-commented, follows conventions. Proper folder structure.</td>
+            <td>Organized code. Some comments missing.</td>
+            <td>Messy code. Inconsistent naming. Minimal comments.</td>
+            <td>Copy-pasted, no structure, unreadable.</td>
+          </tr>
+          <tr>
+            <td><strong>Database Design</strong></td><td>15%</td>
+            <td>Properly normalized (3NF). ERD complete. All constraints defined.</td>
+            <td>Mostly normalized. Minor design issues. ERD mostly correct.</td>
+            <td>Partial normalization. Missing constraints. Incomplete ERD.</td>
+            <td>No normalization. No ERD. Poor design.</td>
+          </tr>
+          <tr>
+            <td><strong>Report Quality</strong></td><td>15%</td>
+            <td>All chapters complete. Diagrams clear. Proper formatting, citations.</td>
+            <td>Most chapters present. Minor formatting issues.</td>
+            <td>Several missing sections. Poor formatting.</td>
+            <td>Incomplete or plagiarized report.</td>
+          </tr>
+          <tr>
+            <td><strong>Security</strong></td><td>8%</td>
+            <td>Password hashing, prepared statements, input validation, session mgmt.</td>
+            <td>Basic security (hashing, validation). Missing some aspects.</td>
+            <td>Minimal security. Plaintext passwords. No input validation.</td>
+            <td>No security at all.</td>
+          </tr>
+          <tr>
+            <td><strong>Testing</strong></td><td>7%</td>
+            <td>25+ test cases documented. Covers all modules. Includes security tests.</td>
+            <td>15-24 test cases. Covers main modules.</td>
+            <td>5-14 test cases. Basic testing only.</td>
+            <td>&lt;5 test cases or none.</td>
+          </tr>
+          <tr>
+            <td><strong>Viva Performance</strong></td><td>10%</td>
+            <td>Confidently explains all code. Answers all questions correctly.</td>
+            <td>Answers most questions. Some hesitation.</td>
+            <td>Cannot explain key components. Guesses answers.</td>
+            <td>Cannot explain anything. Doesn't know the code.</td>
+          </tr>
+          <tr>
+            <td><strong>Innovation</strong></td><td>5%</td>
+            <td>Unique solution. Novel features. Genuine problem-solving.</td>
+            <td>Some unique modifications to standard project.</td>
+            <td>Standard project with minimal variation.</td>
+            <td>Zero innovation. Template project.</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr style="font-weight:700;background:#f0f9ff;">
+            <td><strong>Total</strong></td><td><strong>100%</strong></td><td colspan="4">Each row score = weight &times; band percentage. Sum all rows for final score.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h4>Suggested Grade Boundaries (Typical)</h4>
+        <div class="grid-3 mt-2">
+          <div style="text-align:center;padding:16px;background:#dcfce7;border-radius:8px;">
+            <h2 style="color:#15803d;">85-100</h2><p style="color:#15803d;font-weight:600;">A / A+ (Outstanding)</p>
+          </div>
+          <div style="text-align:center;padding:16px;background:#dbeafe;border-radius:8px;">
+            <h2 style="color:#1d4ed8;">70-84</h2><p style="color:#1d4ed8;font-weight:600;">B / B+ (Good)</p>
+          </div>
+          <div style="text-align:center;padding:16px;background:#fef3c7;border-radius:8px;">
+            <h2 style="color:#92400e;">50-69</h2><p style="color:#92400e;font-weight:600;">C (Satisfactory)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: GUIDE ROLE -->
+  <div class="tab-content" id="tab-guidelines">
+    <h3>Role of the Internal Project Guide</h3>
+    <p style="color:#64748b;">Guidelines for faculty members guiding BCA final year projects.</p>
+
+    <div class="grid-2 mt-3">
+      <div class="card"><div class="card-body">
+        <h4>&#x2705; Guide Responsibilities</h4>
+        <ul class="check-list" style="line-height:2.2;">
+          <li>Help students select feasible, appropriate projects</li>
+          <li>Review and approve the project synopsis</li>
+          <li>Conduct weekly/bi-weekly progress reviews</li>
+          <li>Provide technical guidance and problem-solving</li>
+          <li>Review report drafts and provide feedback</li>
+          <li>Verify the project is the student's own work</li>
+          <li>Conduct internal viva/rehearsal before final evaluation</li>
+          <li>Sign the certificate page of the report</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <h4>&#x26D4; Common Issues to Watch For</h4>
+        <ul style="line-height:2.2;padding-left:20px;">
+          <li><strong>Plagiarism:</strong> Copied code or report from internet/previous batches</li>
+          <li><strong>Overambitious scope:</strong> Student cannot complete in the given time</li>
+          <li><strong>Lack of understanding:</strong> Student can't explain what they built</li>
+          <li><strong>No testing:</strong> Report has zero test cases</li>
+          <li><strong>Poor documentation:</strong> Missing diagrams, inconsistent format</li>
+          <li><strong>Last-minute work:</strong> Rushed project with poor quality</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h4>Weekly Review Schedule (Suggested)</h4>
+        <table class="table-striped mt-2">
+          <thead><tr><th>Week</th><th>Review Focus</th><th>Student Deliverables</th></tr></thead>
+          <tbody>
+            <tr><td>1-2</td><td>Topic selection, feasibility</td><td>Shortlisted topics, rough idea</td></tr>
+            <tr><td>2-3</td><td>Synopsis approval</td><td>Synopsis document (3-5 pages)</td></tr>
+            <tr><td>3-4</td><td>Database design review</td><td>ERD, DFD, SQL schema</td></tr>
+            <tr><td>4-5</td><td>Module 1 implementation</td><td>Working module demo</td></tr>
+            <tr><td>5-6</td><td>Module 2 implementation</td><td>Working module demo</td></tr>
+            <tr><td>6-7</td><td>Module 3 implementation</td><td>Working module demo</td></tr>
+            <tr><td>7-8</td><td>Testing review</td><td>Test cases document</td></tr>
+            <tr><td>8-9</td><td>Report draft review</td><td>Draft report (all chapters)</td></tr>
+            <tr><td>9-10</td><td>Final review, rehearsal</td><td>Final report, PPT, demo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: VIVA QUESTIONS -->
+  <div class="tab-content" id="tab-viva">
+    <h3>Viva Voce Question Bank for Evaluators</h3>
+    <p style="color:#64748b;">Use these questions to assess student understanding. Questions are categorized by difficulty.</p>
+
+    <h4 class="mt-4">Basic Questions (Must Answer)</h4>
+    <div class="accordion">
+      <div class="accordion-item"><div class="accordion-header">1. What is your project about? Explain in 2 minutes.</div><div class="accordion-body">Tests: Clarity of thought, communication skills, understanding of the big picture.</div></div>
+      <div class="accordion-item"><div class="accordion-header">2. Show me your database ER diagram and explain the relationships.</div><div class="accordion-body">Tests: Database design understanding. Student should explain each entity, attributes, PK/FK, and relationship type (1:1, 1:M, M:M).</div></div>
+      <div class="accordion-item"><div class="accordion-header">3. Walk me through one module &mdash; show me the code and explain.</div><div class="accordion-body">Tests: Code ownership. Student should be able to navigate code and explain logic. Ask about specific lines: "What does this function do?"</div></div>
+      <div class="accordion-item"><div class="accordion-header">4. What technology did you use and why?</div><div class="accordion-body">Tests: Technology selection rationale. Student should justify choices, not just list them.</div></div>
+    </div>
+
+    <h4 class="mt-4">Intermediate Questions (Should Answer)</h4>
+    <div class="accordion">
+      <div class="accordion-item"><div class="accordion-header">5. How did you handle security in your application?</div><div class="accordion-body">Tests: Security awareness. Look for: password hashing, prepared statements, input validation, session management, XSS prevention.</div></div>
+      <div class="accordion-item"><div class="accordion-header">6. What testing did you do? Show me your test cases.</div><div class="accordion-body">Tests: Testing rigor. Student should have documented test cases with specific inputs, expected outputs, and actual results.</div></div>
+      <div class="accordion-item"><div class="accordion-header">7. What challenges did you face and how did you solve them?</div><div class="accordion-body">Tests: Problem-solving ability. Look for specific technical challenges, not vague "it was hard." Good: "The barcode scanner sends input as keystrokes; we had to capture Enter key to trigger the search."</div></div>
+      <div class="accordion-item"><div class="accordion-header">8. If I gave you 2 more months, what would you add?</div><div class="accordion-body">Tests: Vision and understanding of scope. Student should list realistic enhancements with technical feasibility.</div></div>
+    </div>
+
+    <h4 class="mt-4">Advanced Questions (Bonus)</h4>
+    <div class="accordion">
+      <div class="accordion-item"><div class="accordion-header">9. How would you scale this to handle 10,000 concurrent users?</div><div class="accordion-body">Tests: Architecture thinking. Possible answers: load balancing, database indexing, caching (Redis), CDN, read replicas, connection pooling, microservices.</div></div>
+      <div class="accordion-item"><div class="accordion-header">10. Is your database normalized? Prove it.</div><div class="accordion-body">Tests: DBMS fundamentals. Student should explain 1NF, 2NF, 3NF with examples from their own tables. Good: point to a specific table and explain why it's in 3NF.</div></div>
+      <div class="accordion-item"><div class="accordion-header">11. How would you deploy this to a production server?</div><div class="accordion-body">Tests: DevOps awareness. Answer should include: domain purchase, hosting, SSL certificate, environment variables, .htaccess configuration, database migration, monitoring.</div></div>
+      <div class="accordion-item"><div class="accordion-header">12. Write a SQL query on the spot for [scenario].</div><div class="accordion-body">Tests: SQL proficiency. Give a realistic scenario from their project. E.g., "Write a query to find all overdue books with member details and fine amounts."</div></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: CHECKLIST -->
+  <div class="tab-content" id="tab-checklist">
+    <h3>Final Submission Validation Checklist</h3>
+    <p style="color:#64748b;">Use this checklist before accepting a student's final submission.</p>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <h4>Report Validation</h4>
+        <table class="table-striped mt-2">
+          <thead><tr><th>#</th><th>Check</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Cover page has college name, university, student names, reg numbers, guide name</td><td>&#x2610;</td></tr>
+            <tr><td>2</td><td>Certificate page is signed by guide, HOD, and principal</td><td>&#x2610;</td></tr>
+            <tr><td>3</td><td>Declaration page is signed by all team members</td><td>&#x2610;</td></tr>
+            <tr><td>4</td><td>Acknowledgement section is present</td><td>&#x2610;</td></tr>
+            <tr><td>5</td><td>Abstract (200-300 words) with keywords is present</td><td>&#x2610;</td></tr>
+            <tr><td>6</td><td>All 9 chapters are present and complete</td><td>&#x2610;</td></tr>
+            <tr><td>7</td><td>ER Diagram is correct and complete (all entities, PK, FK, relationships)</td><td>&#x2610;</td></tr>
+            <tr><td>8</td><td>DFD (Level 0 and Level 1) are present and correct</td><td>&#x2610;</td></tr>
+            <tr><td>9</td><td>Database schema (SQL DDL) is included and correct</td><td>&#x2610;</td></tr>
+            <tr><td>10</td><td>Code snippets are properly commented and formatted</td><td>&#x2610;</td></tr>
+            <tr><td>11</td><td>Screenshots are clear with figure numbers and captions</td><td>&#x2610;</td></tr>
+            <tr><td>12</td><td>Test cases table is present with 25+ entries</td><td>&#x2610;</td></tr>
+            <tr><td>13</td><td>Bibliography/References are properly cited (min 5 sources)</td><td>&#x2610;</td></tr>
+            <tr><td>14</td><td>Page numbers are consistent throughout</td><td>&#x2610;</td></tr>
+            <tr><td>15</td><td>Report formatting: A4, Times New Roman 12pt, 1.5 spacing, margins correct</td><td>&#x2610;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h4>Project Validation</h4>
+        <table class="table-striped mt-2">
+          <thead><tr><th>#</th><th>Check</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Application runs without errors on provided environment</td><td>&#x2610;</td></tr>
+            <tr><td>2</td><td>Database can be set up from the provided SQL file</td><td>&#x2610;</td></tr>
+            <tr><td>3</td><td>All modules mentioned in the report are functional</td><td>&#x2610;</td></tr>
+            <tr><td>4</td><td>Source code is original (no mass copy-paste from internet)</td><td>&#x2610;</td></tr>
+            <tr><td>5</td><td>Security measures are implemented (password hash, SQL injection prevention)</td><td>&#x2610;</td></tr>
+            <tr><td>6</td><td>Input validation works on all forms</td><td>&#x2610;</td></tr>
+            <tr><td>7</td><td>Each team member can explain their contribution</td><td>&#x2610;</td></tr>
+            <tr><td>8</td><td>User manual or README is provided</td><td>&#x2610;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert alert-warning mt-4">&#x2757; If ANY item in the Report Validation (items 1-7) is missing, <strong>do not accept</strong> the report. Ask student to fix and resubmit.</div>
+  </div>
+</div><!-- /tabs -->
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>&#x1F393; BCA Project Hub</h4><p style="font-size:0.9rem;">Teacher evaluation resources for BCA final year projects.</p></div>
+      <div><h4>Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="student-pathway.html">Student Guide</a></li></ul></div>
+      <div><h4>Colleges</h4><ul><li><a href="colleges.html#hkbk">HKBK</a></li><li><a href="colleges.html#kgn">KGN</a></li><li><a href="colleges.html#yenepoya">Yenepoya</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025-2026 BCA Project Hub.</p></div>
+  </div>
+</footer>
+<button id="backToTop" class="back-to-top">&#8593;</button>
+<script src="js/main.js"></script>
+</body>
+</html>

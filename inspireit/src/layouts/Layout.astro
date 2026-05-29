@@ -1,0 +1,91 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import StickyCTA from '../components/StickyCTA.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  pageSchema?: string;
+}
+
+const { title, description, canonical, ogImage, ogType, pageSchema } = Astro.props;
+import '../styles/global.css';
+const siteUrl = 'https://inspireit.in';
+const defaultOgImage = siteUrl + '/og-default.jpg';
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>{title} | InspireIT</title>
+  <meta name="description" content={description} />
+
+  <link rel="canonical" href={canonical || siteUrl + '/'} />
+
+  <meta property="og:title" content={title + ' | InspireIT'} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical || siteUrl + '/'} />
+  <meta property="og:type" content={ogType || 'website'} />
+  <meta property="og:image" content={ogImage || defaultOgImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="InspireIT" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title + ' | InspireIT'} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage || defaultOgImage} />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="InspireIT" />
+  <meta name="geo.region" content="IN-KA" />
+  <meta name="geo.placename" content="Bangalore" />
+
+  {pageSchema && <script type="application/ld+json" set:html={pageSchema} />}
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script defer data-domain="inspireit.in" src="https://plausible.io/js/script.js"></script>
+</head>
+<body x-data="{ mobileOpen: false }" class="min-h-screen bg-surface-950 text-surface-100 antialiased overflow-x-hidden">
+  <Nav />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.animate-on-scroll, .animate-on-scroll-left, .animate-on-scroll-right, .stagger-children').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+  <WhatsAppButton />
+  <StickyCTA />
+</body>
+</html>

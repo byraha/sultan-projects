@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
+
+const services = [
+  { icon: '⚙️', title: 'CI/CD Pipelines', description: 'Automated build, test, and deployment pipelines using GitHub Actions, Azure DevOps, GitLab CI, and Jenkins.', href: '/services', gradient: 'from-cyan-500 to-teal-600' },
+  { icon: '🐳', title: 'Kubernetes', description: 'Enterprise Kubernetes clusters, EKS, AKS, GKE deployment, service mesh, and GitOps workflows.', href: '/services', gradient: 'from-blue-500 to-indigo-600' },
+  { icon: '📦', title: 'Docker', description: 'Container strategy, Docker optimization, multi-stage builds, registry management, and security scanning.', href: '/services', gradient: 'from-sky-400 to-cyan-500' },
+  { icon: '🏗️', title: 'Infrastructure as Code', description: 'Terraform, Pulumi, CloudFormation, and ARM templates for fully automated infrastructure provisioning.', href: '/services', gradient: 'from-purple-500 to-violet-600' },
+  { icon: '📊', title: 'Observability', description: 'Comprehensive monitoring with Prometheus, Grafana, Datadog, New Relic, and custom observability solutions.', href: '/services', gradient: 'from-green-500 to-emerald-600' },
+  { icon: '🔧', title: 'Configuration Management', description: 'Ansible, Chef, Puppet, and SaltStack for automated configuration management and compliance enforcement.', href: '/services', gradient: 'from-orange-500 to-amber-600' },
+  { icon: '🔗', title: 'Service Mesh', description: 'Istio, Linkerd, and Consul service mesh implementation for microservices communication and security.', href: '/services', gradient: 'from-pink-500 to-rose-600' },
+  { icon: '📈', title: 'Performance Optimization', description: 'Application and infrastructure performance tuning, load testing, and capacity planning for optimal operations.', href: '/services', gradient: 'from-yellow-500 to-amber-600' },
+];
+
+const tools = ['Kubernetes', 'Docker', 'Terraform', 'Ansible', 'Prometheus', 'Grafana', 'GitHub Actions', 'ArgoCD', 'Helm', 'Istio', 'Vault', 'Consul'];
+---
+
+<Layout title="DevOps & Infrastructure Services" description="Enterprise DevOps consulting including Kubernetes, Docker, CI/CD pipelines, infrastructure as code, and observability. InspireIT DevOps services.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">DevOps & Infrastructure</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Automate Everything. Deploy with Confidence.</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Modern DevOps practices, cloud-native infrastructure, and automated deployment pipelines. We help enterprises ship faster, with higher quality and reliability.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+        {services.map((s) => <ServiceCard {...s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Toolchain</span>
+        <h2 class="section-title text-white mt-3 mb-4">Our DevOps Toolchain</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 stagger-children">
+        {tools.map((tool) => (
+          <div class="glass-card px-5 py-3">{tool}</div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card p-8 lg:p-12">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h3 class="text-2xl font-bold text-white mb-4">Our DevOps Maturity Model</h3>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0"><span class="text-red-400 text-sm font-bold">1</span></div><div><p class="text-sm font-medium text-white">Manual & Siloed</p><p class="text-xs text-surface-400">Assess current maturity and identify gaps</p></div></div>
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-yellow-500/20 flex items-center justify-center flex-shrink-0"><span class="text-yellow-400 text-sm font-bold">2</span></div><div><p class="text-sm font-medium text-white">Automated CI/CD</p><p class="text-xs text-surface-400">Implement automated build, test, and deployment</p></div></div>
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0"><span class="text-green-400 text-sm font-bold">3</span></div><div><p class="text-sm font-medium text-white">Infrastructure as Code</p><p class="text-xs text-surface-400">Version-controlled, automated infrastructure</p></div></div>
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0"><span class="text-blue-400 text-sm font-bold">4</span></div><div><p class="text-sm font-medium text-white">Observability & SRE</p><p class="text-xs text-surface-400">Proactive monitoring, SLIs, SLOs, error budgets</p></div></div>
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0"><span class="text-purple-400 text-sm font-bold">5</span></div><div><p class="text-sm font-medium text-white">GitOps & Platform Engineering</p><p class="text-xs text-surface-400">Internal developer platform, self-service infrastructure</p></div></div>
+            </div>
+          </div>
+          <div class="glass-card p-6 bg-surface-800/50">
+            <h4 class="text-lg font-semibold text-white mb-3">Free DevOps Assessment</h4>
+            <p class="text-sm text-surface-400 mb-4">Get a comprehensive evaluation of your current DevOps practices with actionable improvement recommendations.</p>
+            <form action="https://formspree.io/f/xqazwsx1" method="POST" class="space-y-3">
+              <input type="email" name="email" required placeholder="Your work email" class="w-full px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50" />
+              <button type="submit" class="glow-button w-full justify-center">Get Assessment</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Ready to Accelerate Your Deployments?"
+    description="Talk to our DevOps architects about optimizing your development and deployment pipelines."
+  />
+</Layout>

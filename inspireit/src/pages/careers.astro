@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTASection from '../components/CTASection.astro';
+
+const openings = [
+  { title: 'Senior Cloud Architect', type: 'Full-time', location: 'Bangalore', dept: 'Cloud', desc: 'Design and deliver enterprise cloud solutions on Azure and AWS. 8+ years experience required.' },
+  { title: 'Security Operations Lead', type: 'Full-time', location: 'Bangalore', dept: 'Security', desc: 'Lead our SOC team. Manage security operations, incident response, and threat hunting initiatives.' },
+  { title: 'DevOps Engineer', type: 'Full-time', location: 'Bangalore', dept: 'DevOps', desc: 'Build and maintain CI/CD pipelines, Kubernetes clusters, and infrastructure automation.' },
+  { title: 'AI/ML Engineer', type: 'Full-time', location: 'Bangalore', dept: 'AI', desc: 'Develop enterprise AI solutions using Azure AI, OpenAI, and custom ML models.' },
+  { title: 'Network Security Engineer', type: 'Full-time', location: 'Bangalore', dept: 'Security', desc: 'Design and implement enterprise network security solutions including firewalls and VPNs.' },
+  { title: 'Cloud Support Engineer', type: 'Full-time', location: 'Bangalore', dept: 'Managed Services', desc: 'Provide L2/L3 support for enterprise cloud infrastructure. 3+ years experience.' },
+];
+
+const benefits = [
+  { title: 'Competitive Compensation', desc: 'Top-tier salaries and performance bonuses' },
+  { title: 'Learning Budget', desc: 'Annual certification and training allowance' },
+  { title: 'Flexible Work', desc: 'Hybrid work model with remote options' },
+  { title: 'Health Coverage', desc: 'Comprehensive medical insurance for you and family' },
+  { title: 'Growth Path', desc: 'Clear career progression and mentorship' },
+  { title: 'Latest Tools', desc: 'Work with cutting-edge technology stacks' },
+];
+---
+
+<Layout title="Careers - Join InspireIT" description="Join India's premier enterprise technology team. Open positions in cloud architecture, cybersecurity, DevOps, AI/ML, and managed services.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Careers</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Join India's Best Enterprise Tech Team</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">Work with the brightest minds in cloud, security, and AI. We're looking for engineers who want to build world-class enterprise technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="section-title text-white mb-4">Open Positions</h2>
+        <p class="section-subtitle mx-auto">Current opportunities at InspireIT. We're always looking for exceptional talent.</p>
+      </div>
+      <div class="space-y-4 stagger-children">
+        {openings.map((job) => (
+          <div class="glass-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-lg font-semibold text-white">{job.title}</h3>
+                <span class="px-2 py-0.5 text-xs font-medium bg-brand-500/10 text-brand-400 rounded-full">{job.dept}</span>
+              </div>
+              <div class="flex items-center gap-4 text-xs text-surface-400">
+                <span>{job.type}</span>
+                <span>{job.location}</span>
+              </div>
+              <p class="text-sm text-surface-400 mt-2">{job.desc}</p>
+            </div>
+            <a href="/contact" class="glow-button text-sm flex-shrink-0">Apply Now</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="section-title text-white mb-4">Why Work at InspireIT?</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        {benefits.map((b) => (
+          <div class="glass-card p-6 text-center">
+            <h3 class="text-lg font-semibold text-white mb-2">{b.title}</h3>
+            <p class="text-sm text-surface-400">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Didn't Find Your Role?"
+    description="We're always looking for exceptional engineers. Send us your resume and we'll reach out when something matches."
+  />
+</Layout>

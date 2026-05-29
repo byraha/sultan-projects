@@ -1,0 +1,73 @@
+---
+export interface Props {
+  title: string;
+  subtitle: string;
+  ctaText?: string;
+  ctaHref?: string;
+  secondaryText?: string;
+  secondaryHref?: string;
+  videoSrc?: string;
+}
+
+const { title, subtitle, ctaText = 'Book Free Consultation', ctaHref = '/free-consultation', secondaryText = 'Talk to an Architect', secondaryHref = '/contact', videoSrc = '/hero-bg.mp4' } = Astro.props;
+---
+
+<section class="relative min-h-[90vh] flex items-center overflow-hidden pt-20">
+  <div class="absolute inset-0">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      class="absolute inset-0 w-full h-full object-cover"
+    >
+      <source src={videoSrc} type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 bg-surface-950/70"></div>
+    <div class="absolute inset-0 hero-gradient opacity-60"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none" style="animation-delay: 2s"></div>
+    <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+    <div class="max-w-4xl">
+      <div class="flex items-center gap-2 mb-6 animate-on-scroll">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-sm font-medium text-surface-300">Trusted by 200+ enterprises worldwide</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1] mb-6 animate-on-scroll">
+        {title}
+      </h1>
+
+      <p class="text-lg sm:text-xl text-surface-200 max-w-2xl leading-relaxed mb-10 animate-on-scroll">
+        {subtitle}
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-start gap-4 animate-on-scroll">
+        <a href={ctaHref} class="glow-button text-base px-8 py-4 text-lg">
+          {ctaText}
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href={secondaryHref} class="glow-button-secondary text-base px-8 py-4 text-lg">
+          {secondaryText}
+        </a>
+      </div>
+
+      <div class="flex items-center gap-6 mt-10 animate-on-scroll">
+        <div class="flex -space-x-2">
+          {[...Array(4)].map(() => (
+            <div class="w-8 h-8 rounded-full border-2 border-surface-900 bg-gradient-to-br from-brand-400 to-purple-500"></div>
+          ))}
+        </div>
+        <div>
+          <p class="text-sm font-medium text-white">4.9/5 Client Satisfaction</p>
+          <p class="text-xs text-surface-400">Based on 150+ reviews</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-surface-950 to-transparent pointer-events-none"></div>
+</section>

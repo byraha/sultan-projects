@@ -1,0 +1,187 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CTASection from '../components/CTASection.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "InspireIT",
+  "url": "https://inspireit.in",
+  "logo": "https://inspireit.in/favicon.svg",
+  "description": "Enterprise cloud, cybersecurity, AI, and managed IT services company based in Bangalore, India.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressRegion": "Karnataka", "addressCountry": "IN" },
+  "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9999999999", "contactType": "sales" },
+  "sameAs": ["https://linkedin.com/company/inspireit", "https://twitter.com/inspireit"]
+};
+
+const services = [
+  { icon: '☁️', title: 'Azure Solutions', description: 'End-to-end Azure architecture, migration, and optimization services. Certified Azure experts delivering enterprise-grade cloud solutions.', href: '/cloud-solutions', gradient: 'from-sky-500 to-blue-600' },
+  { icon: '🛡️', title: 'Cybersecurity', description: 'Advanced SOC, MDR, SIEM, and compliance solutions. 24/7 threat monitoring and incident response for your enterprise.', href: '/cybersecurity', gradient: 'from-red-500 to-rose-600' },
+  { icon: '🤖', title: 'AI & Automation', description: 'Enterprise AI integration, intelligent automation, and machine learning solutions to transform your business operations.', href: '/ai-automation', gradient: 'from-purple-500 to-pink-600' },
+  { icon: '⚡', title: 'DevOps & Infrastructure', description: 'Kubernetes, Docker, CI/CD pipelines, and infrastructure modernization. Automate and scale with confidence.', href: '/devops-infrastructure', gradient: 'from-cyan-500 to-teal-600' },
+  { icon: '🔧', title: 'Managed IT Services', description: 'Comprehensive managed services including 24/7 monitoring, helpdesk, and proactive maintenance for your infrastructure.', href: '/managed-it-services', gradient: 'from-orange-500 to-amber-600' },
+  { icon: '🌐', title: 'Cloud Migration', description: 'Seamless migration to AWS, Azure, or hybrid cloud. Minimize downtime and maximize performance with our proven methodology.', href: '/cloud-solutions', gradient: 'from-emerald-500 to-green-600' },
+];
+
+const stats = [
+  { value: '200+', label: 'Enterprise Clients' },
+  { value: '99.9%', label: 'Uptime Guarantee' },
+  { value: '50+', label: 'Certified Engineers' },
+  { value: '8+', label: 'Years Experience' },
+];
+
+const testimonials = [
+  { quote: 'InspireIT transformed our cloud infrastructure, reducing costs by 40% while improving performance. Their security posture assessment was invaluable for our compliance requirements.', author: 'Rajesh Mehta', role: 'CTO', company: 'FinTech India' },
+  { quote: 'The SOC implementation by InspireIT gave us enterprise-grade security monitoring we never thought possible at our scale. Their team is world-class.', author: 'Priya Sharma', role: 'VP Engineering', company: 'HealthTech Solutions' },
+  { quote: 'We migrated 200+ workloads to Azure with zero downtime. InspireIts DevOps team automated our entire deployment pipeline in 6 weeks.', author: 'Ankit Verma', role: 'Director of Infrastructure', company: 'E-Commerce Plus' },
+];
+
+const techLogos = ['Azure', 'AWS', 'Kubernetes', 'Docker', 'Terraform', 'Python', 'Linux', 'Cisco'];
+---
+
+<Layout title="Enterprise Cloud, Security & AI Solutions - InspireIT" description="InspireIT delivers enterprise-grade cloud solutions, cybersecurity, AI automation, and managed IT services. Trusted by 200+ enterprises. Based in Bangalore, India." pageSchema={JSON.stringify(schema)}>
+  <HeroSection
+    title="Enterprise Cloud, Security & AI Solutions Built for Modern Businesses"
+    subtitle="We architect, secure, and manage mission-critical technology infrastructure. Azure, AWS, cybersecurity, AI automation, and DevOps — delivered by India's top enterprise technology team."
+  />
+
+  <section class="py-12 bg-surface-900/50 border-y border-surface-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-12 opacity-60">
+        {techLogos.map((logo) => (
+          <span class="text-sm font-mono font-medium text-surface-400 tracking-wider uppercase">{logo}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">What We Do</span>
+        <h2 class="section-title text-white mt-3 mb-4">Enterprise Technology Services</h2>
+        <p class="section-subtitle mx-auto">End-to-end technology solutions for businesses that demand excellence. From cloud architecture to managed security, we deliver.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        {services.map((service) => (
+          <ServiceCard {...service} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="animate-on-scroll-left">
+          <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Trust Metrics</span>
+          <h2 class="text-3xl lg:text-4xl font-bold text-white mt-3 mb-6">Numbers That Speak for Themselves</h2>
+          <p class="text-surface-400 leading-relaxed mb-8">
+            Every deployment, every migration, every security implementation is backed by measurable outcomes. 
+            We don't just promise results — we deliver them consistently.
+          </p>
+          <div class="grid grid-cols-2 gap-6">
+            {stats.map((stat) => (
+              <div class="glass-card p-5 text-center">
+                <div class="text-3xl font-bold gradient-text mb-1">{stat.value}</div>
+                <div class="text-sm text-surface-400">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="animate-on-scroll-right">
+          <div class="glass-card p-6 lg:p-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent"></div>
+            <div class="relative">
+              <h3 class="text-lg font-semibold text-white mb-6">Our Service Coverage</h3>
+              <div class="space-y-4">
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="text-surface-300">Cloud Infrastructure</span><span class="text-white font-medium">98%</span></div><div class="h-2 bg-surface-800 rounded-full overflow-hidden"><div class="h-full w-[98%] bg-gradient-to-r from-brand-500 to-brand-400 rounded-full"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="text-surface-300">Security Operations</span><span class="text-white font-medium">96%</span></div><div class="h-2 bg-surface-800 rounded-full overflow-hidden"><div class="h-full w-[96%] bg-gradient-to-r from-purple-500 to-purple-400 rounded-full"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="text-surface-300">AI & Automation</span><span class="text-white font-medium">94%</span></div><div class="h-2 bg-surface-800 rounded-full overflow-hidden"><div class="h-full w-[94%] bg-gradient-to-r from-cyan-500 to-cyan-400 rounded-full"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="text-surface-300">DevOps Maturity</span><span class="text-white font-medium">97%</span></div><div class="h-2 bg-surface-800 rounded-full overflow-hidden"><div class="h-full w-[97%] bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="text-surface-300">Managed Services</span><span class="text-white font-medium">99%</span></div><div class="h-2 bg-surface-800 rounded-full overflow-hidden"><div class="h-full w-[99%] bg-gradient-to-r from-orange-500 to-orange-400 rounded-full"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Client Success</span>
+        <h2 class="section-title text-white mt-3 mb-4">Trusted by Leading Enterprises</h2>
+        <p class="section-subtitle mx-auto">Real results from real partnerships. Here's what our clients say about working with InspireIT.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 stagger-children">
+        {testimonials.map((t) => (
+          <TestimonialCard {...t} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-surface-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="animate-on-scroll-left">
+          <div class="glass-card p-6 lg:p-8">
+            <h3 class="text-lg font-semibold text-white mb-6">Architecture Excellence</h3>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-brand-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-brand-400 text-sm font-bold">01</span></div><div><p class="text-sm font-medium text-white">Assessment & Strategy</p><p class="text-xs text-surface-400 mt-0.5">Deep-dive analysis of your current infrastructure and business goals</p></div></div>
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-purple-400 text-sm font-bold">02</span></div><div><p class="text-sm font-medium text-white">Architecture & Design</p><p class="text-xs text-surface-400 mt-0.5">Enterprise-grade solution design with redundancy and scalability</p></div></div>
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-cyan-400 text-sm font-bold">03</span></div><div><p class="text-sm font-medium text-white">Implementation & Migration</p><p class="text-xs text-surface-400 mt-0.5">Zero-downtime deployment with rigorous testing and validation</p></div></div>
+              <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-emerald-400 text-sm font-bold">04</span></div><div><p class="text-sm font-medium text-white">Managed Optimization</p><p class="text-xs text-surface-400 mt-0.5">24/7 monitoring, continuous optimization, and proactive improvements</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="animate-on-scroll-right">
+          <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Our Process</span>
+          <h2 class="text-3xl lg:text-4xl font-bold text-white mt-3 mb-6">From Strategy to Scale</h2>
+          <p class="text-surface-400 leading-relaxed mb-8">
+            We follow a proven four-phase methodology that ensures every engagement delivers measurable 
+            business outcomes. Our approach combines technical excellence with strategic thinking.
+          </p>
+          <a href="/free-consultation" class="glow-button">
+            Start Your Journey
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 animate-on-scroll-left">
+          <div class="glass-card p-6 lg:p-8">
+            <h3 class="text-lg font-semibold text-white mb-4">Free Security Assessment</h3>
+            <p class="text-sm text-surface-400 mb-6">Identify vulnerabilities and strengthen your security posture with our comprehensive assessment. Includes infrastructure audit, compliance check, and actionable recommendations.</p>
+            <form action="https://formspree.io/f/xqazwsx1" method="POST" class="flex flex-col sm:flex-row gap-3">
+              <input type="email" name="email" required placeholder="Your work email" class="flex-1 px-4 py-2.5 bg-surface-800 border border-surface-700 rounded-xl text-white text-sm placeholder-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50" />
+              <button type="submit" class="glow-button flex-shrink-0">Get Free Assessment</button>
+            </form>
+          </div>
+        </div>
+        <div class="animate-on-scroll-right">
+          <div class="glass-card p-6 lg:p-8 text-center">
+            <div class="text-4xl mb-2">🛡️</div>
+            <h3 class="text-lg font-semibold text-white mb-2">24/7 SOC Monitoring</h3>
+            <p class="text-sm text-surface-400">Enterprise security operations center monitoring your infrastructure round the clock.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Ready to Transform Your Infrastructure?"
+    description="Book a free consultation with our enterprise architects. No obligation, just expert advice on optimizing your technology stack."
+  />
+</Layout>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://inspireit.in/sitemap.xml

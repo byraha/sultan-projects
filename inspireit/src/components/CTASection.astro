@@ -1,0 +1,33 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  primaryText?: string;
+  primaryHref?: string;
+  secondaryText?: string;
+  secondaryHref?: string;
+}
+
+const { title, description, primaryText = 'Book Free Consultation', primaryHref = '/free-consultation', secondaryText = 'Talk to an Architect', secondaryHref = '/contact' } = Astro.props;
+---
+
+<section class="relative py-20 lg:py-28 overflow-hidden">
+  <div class="absolute inset-0">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-500/5 to-transparent"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-brand-500/10 to-transparent rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 animate-on-scroll">{title}</h2>
+    <p class="text-lg text-surface-400 max-w-2xl mx-auto mb-10 animate-on-scroll">{description}</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-on-scroll">
+      <a href={primaryHref} class="glow-button text-base px-8 py-4">
+        {primaryText}
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href={secondaryHref} class="glow-button-secondary text-base px-8 py-4">
+        {secondaryText}
+      </a>
+    </div>
+  </div>
+</section>

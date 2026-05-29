@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTASection from '../components/CTASection.astro';
+
+const caseStudies = [
+  {
+    title: 'Azure Migration & Modernization for FinTech Enterprise',
+    industry: 'Financial Services',
+    challenge: 'Migrate 200+ workloads from on-premise data centers to Azure with zero downtime while maintaining PCI DSS compliance.',
+    solution: 'Phased migration using Azure Site Recovery, re-platforming critical databases to Azure SQL Managed Instance, and implementing Azure Kubernetes Service for containerized workloads.',
+    results: ['40% reduction in infrastructure costs', '99.99% uptime post-migration', '60% faster deployment cycles', 'Full PCI DSS compliance achieved'],
+    tools: ['Azure', 'Kubernetes', 'Terraform', 'Azure DevOps', 'Azure SQL', 'Azure Firewall'],
+    icon: '🏦',
+  },
+  {
+    title: 'Enterprise SOC Implementation for Healthcare Provider',
+    industry: 'Healthcare',
+    challenge: 'Build a 24/7 Security Operations Center to protect patient data across 15 hospitals with HIPAA compliance requirements.',
+    solution: 'Deployed Azure Sentinel SIEM, implemented EDR across 10,000 endpoints, built custom SOAR playbooks for automated incident response.',
+    results: ['15,000+ threats blocked monthly', '<10 minute mean response time', '100% HIPAA compliance', '60% reduction in security incidents'],
+    tools: ['Azure Sentinel', 'Microsoft Defender', 'SOAR', 'M365 Security', 'Entra ID'],
+    icon: '🏥',
+  },
+  {
+    title: 'DevOps Transformation for E-Commerce Platform',
+    industry: 'E-Commerce',
+    challenge: 'Reduce deployment time from 2 weeks to under 1 hour while improving reliability and scalability for 10M+ monthly users.',
+    solution: 'Implemented GitOps with ArgoCD, migrated to Kubernetes on AWS EKS, built comprehensive CI/CD pipelines, and established SRE practices.',
+    results: ['Deployment time reduced from 2 weeks to 15 minutes', '99.95% uptime', '3x developer productivity increase', '60% cost reduction on infrastructure'],
+    tools: ['AWS', 'Kubernetes', 'ArgoCD', 'Terraform', 'Prometheus', 'GitHub Actions'],
+    icon: '🛒',
+  },
+  {
+    title: 'AI-Powered Automation for Logistics Company',
+    industry: 'Logistics',
+    challenge: 'Automate manual document processing and route optimization for a pan-India logistics operation handling 50,000+ shipments daily.',
+    solution: 'Deployed Azure AI document intelligence for automated invoice processing, implemented ML-based route optimization, and built real-time tracking dashboard.',
+    results: ['80% reduction in document processing time', '30% fuel cost savings', 'Real-time shipment tracking', '99% data accuracy'],
+    tools: ['Azure AI', 'ML.NET', 'Power BI', 'Azure Functions', 'Cosmos DB'],
+    icon: '🚚',
+  },
+];
+---
+
+<Layout title="Case Studies - Enterprise Technology Success Stories" description="Real enterprise technology success stories. See how InspireIT has transformed cloud infrastructure, security operations, DevOps, and AI automation for leading businesses.">
+  <section class="relative pt-32 pb-20 hero-gradient overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none"><div class="grid-bg w-full h-full opacity-30"></div></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl animate-on-scroll">
+        <span class="text-sm font-medium text-brand-400 uppercase tracking-wider">Case Studies</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6">Real Results for Real Enterprises</h1>
+        <p class="text-lg text-surface-300 leading-relaxed">See how we've helped businesses transform their technology infrastructure, improve security posture, and accelerate innovation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      {caseStudies.map((cs, i) => (
+        <div class={"glass-card p-8 lg:p-12 " + (i % 2 === 0 ? '' : 'lg:text-right')}>
+          <div class="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+            <div class={"lg:col-span-3 " + (i % 2 === 0 ? '' : 'lg:order-2')}>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="text-3xl">{cs.icon}</span>
+                <span class="text-xs font-medium text-brand-400 uppercase tracking-wider">{cs.industry}</span>
+              </div>
+              <h2 class="text-2xl lg:text-3xl font-bold text-white mb-4">{cs.title}</h2>
+              <div class="mb-6">
+                <h3 class="text-sm font-semibold text-brand-400 mb-2">The Challenge</h3>
+                <p class="text-sm text-surface-300">{cs.challenge}</p>
+              </div>
+              <div class="mb-6">
+                <h3 class="text-sm font-semibold text-brand-400 mb-2">Our Solution</h3>
+                <p class="text-sm text-surface-300">{cs.solution}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                {cs.tools.map((tool) => (
+                  <span class="px-3 py-1 text-xs font-mono bg-surface-800 text-surface-300 rounded-lg">{tool}</span>
+                ))}
+              </div>
+            </div>
+            <div class={"lg:col-span-2 " + (i % 2 === 0 ? '' : 'lg:order-1')}>
+              <div class="glass-card p-6 bg-surface-800/50">
+                <h3 class="text-sm font-semibold text-white mb-4">Results</h3>
+                <ul class="space-y-3">
+                  {cs.results.map((r) => (
+                    <li class="flex items-start gap-2 text-sm text-surface-300"><svg class="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>{r}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTASection
+    title="Want Results Like These?"
+    description="Let's discuss how we can solve your technology challenges. Book a free consultation with our enterprise architects."
+  />
+</Layout>
